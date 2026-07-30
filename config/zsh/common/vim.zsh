@@ -17,7 +17,7 @@ fi
 if builtin command -v nvim > /dev/null; then
     alias vi="nvim"
     alias view="nvim -R"
-elif builtin commanc -v vim > /dev/null; then
+elif builtin command -v vim > /dev/null; then
     alias vi="vim"
 fi
 
