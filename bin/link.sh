@@ -33,8 +33,9 @@ mkdir -p ${HOME}/.config
 link_directory ~/dotfiles/nvim ~/.config/nvim
 link_directory ~/dotfiles/nvim_tiny ~/.config/nvim_tiny
 
-# .zshrc
-link_file ~/dotfiles/config/zsh/.zshrc ~/.zshrc
+# zsh
+link_file ~/dotfiles/config/zsh/zshrc ~/.zshrc
+link_file ~/dotfiles/config/zsh/zprofile ~/.zprofile
 
 # bash
 if [ `uname` = "Darwin" ]; then
@@ -45,8 +46,6 @@ link_file ~/dotfiles/config/bash/bashrc ~/.bashrc
 # .gitconifg
 link_file ~/dotfiles/config/git_config/.gitconfig ~/.gitconfig
 
-# .zprofile
-link_file ~/dotfiles/config/zsh/.zprofile ~/.zprofile
 
 # .latexmkrc
 link_file ~/dotfiles/config/.latexmkrc ~/.latexmkrc
