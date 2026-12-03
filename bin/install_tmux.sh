@@ -14,7 +14,15 @@ git rebase origin/master
 
 sh ./autogen.sh
 
-PKG_CONFIG_PATH=${HOME}/.local/libtool/lib/pkgconfig ./configure --prefix=${HOME}/.local/tmux --enable-sixel --enable-utf8proc LDFLAGS="-L${HOME}/.local/buildtools/lib" CFLAGS="-I${HOME}/.local/buildtools/include"
+if [ `uname` = "Darwin" ]; then
+    if [ -d '/opt/homebrew/Cellar/jemalloc' ]; then
+        PKG_CONFIG_PATH=${HOME}/.local/libtool/lib/pkgconfig ./configure --enable-jemalloc --prefix=${HOME}/.local/tmux --enable-sixel --enable-utf8proc LDFLAGS="-L${HOME}/.local/buildtools/lib" CFLAGS="-I${HOME}/.local/buildtools/include"
+    else
+        PKG_CONFIG_PATH=${HOME}/.local/libtool/lib/pkgconfig ./configure --disable-jemalloc --prefix=${HOME}/.local/tmux --enable-sixel --enable-utf8proc LDFLAGS="-L${HOME}/.local/buildtools/lib" CFLAGS="-I${HOME}/.local/buildtools/include"
+    fi
+else
+    PKG_CONFIG_PATH=${HOME}/.local/libtool/lib/pkgconfig ./configure --prefix=${HOME}/.local/tmux --enable-sixel --enable-utf8proc LDFLAGS="-L${HOME}/.local/buildtools/lib" CFLAGS="-I${HOME}/.local/buildtools/include"
+fi
 
 make
 make install
