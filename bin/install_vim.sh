@@ -3,15 +3,15 @@
 # Reference: https://qiita.com/uhooi/items/5bd6a3c58b2ff3eed959
 
 CURRENT_DIR=`dirname $0`
-NVIM_ROOT=${HOME}/vim/vim
-NVIM_INSTALL_DIR=${HOME}/.local/vim
+VIM_ROOT=${HOME}/vim/vim
+VIM_INSTALL_DIR=${HOME}/.local/vim
 
-cd ${NVIM_ROOT}
-
+cd ${VIM_ROOT}
 git fetch --prune origin
 git rebase origin/master
 
 make distclean
+rm -f src/auto/config.cache
 
 ./configure \
   --enable-cscope \
@@ -21,13 +21,16 @@ make distclean
   --enable-python3interp=yes \
   --with-python3-command=python \
   --enable-rubyinterp=yes \
-  --prefix=${HOME}/.local/vim \
+  --prefix="${VIM_INSTALL_DIR}" \
+  --datadir="${VIM_INSTALL_DIR}/share"
   --with-compiledby=FtherB \
   --with-tlib=ncurses \
   CFLAGS='-I/opt/homebrew/include'
 
-make
+make prefix="${VIM_INSTALL_DIR}" \
+    VIMRCLOC="${VIM_INSTALL_DIR}/share/vim"
 
-make install prefix=${HOME}/.local/vim
+make install prefix="${VIM_INSTALL_DIR}" \
+    VIMRCLOC="${VIM_INSTALL_DIR}/share/vim"
 
 cd ${CURRENT_DIR}
