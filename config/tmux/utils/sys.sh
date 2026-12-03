@@ -20,15 +20,25 @@ fi
 # --------- CPU Usage ----------
 if [ "$OS_TYPE" = "Darwin" ]; then
     # for macOS
-    cpu_idle=$(top -l 1 | grep "CPU usage" | \
-        awk '{for(i=1;i<=NF;i++) if ($(i)=="idle") print $(i-1)}' | sed 's/%//')
-    cpu_use=$(echo "100-$cpu_idle" | bc)
-    cpu_usage=$(echo "$cpu_use" | cut -d. -f1)
+    cpu_usage=$(LC_ALL=C top -l 1 | awk '/CPU usage/ {
+        for (i=1; i<=NF; i++)
+            if ($i=="idle") {
+                print 100 - $(i-1)
+                exit
+            }
+    }')
 else
     # for Linux
-    top -bn1 | grep "Cpu(s)" | awk '{print 100 - $8 "%"}'   done
+    cpu_usage=$(LC_ALL=C top -bn1 | awk '/Cpu\(s\)/ {
+        for (i=1; i<=NF; i++)
+            if ($i ~ /^id,?$/) {
+                print 100 - $(i-1)
+                exit
+            }
+    }')
 fi
-cpu_status=$(printf "CPU:%3s%%" "$cpu_usage")
+
+cpu_status=$(LC_ALL=C printf "CPU:%5.1f%%" "$cpu_usage")
 
 # --------- RAM Usage ----------
 if [ "$OS_TYPE" = "Darwin" ]; then
