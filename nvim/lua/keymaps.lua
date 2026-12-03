@@ -10,11 +10,19 @@ km.set('i','<C-l>','<Right>')
 
 km.set('i','<C-b>','<BS>')
 
+km.set('n','<Esc><Esc>', '<cmd>nohlsearch<CR><Esc>')
+
+km.set ('n','<leader>q','<cmd>wqa<CR>')
+
 km.set({'n','v','o'},'<leader>h','^')
 km.set({'n','v','o'},'<leader>l','$')
 km.set('n','q:', '<Nop>', {noremap = true})
 
 km.set({'n','i','v','o','c'},{'<Left>','<Down>','<Up>','<Right>'},'<Nop>')
+
+-- x and s do not use registers
+km.set('n','x','"_x', {noremap = true, silent = true})
+km.set('n','s','"_s', {noremap = true, silent = true})
 
 -- nvim-tree
 km.set('n','<leader>nt','<cmd>NvimTreeToggle<CR>')
@@ -60,6 +68,7 @@ wk.add({
     { "<leader>l", desc = "End of line"},
     { "<leader>m", group = "Markdown plugins"},
     { "<leader>g", group = "gitsigns"},
-    { "<leader>f", desc = "Fyler"}
+    { "<leader>f", desc = "Fyler"},
+    { "<leader>q", desc = "Quit neovim"}
 })
 wk.setup()

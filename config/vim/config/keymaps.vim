@@ -9,6 +9,8 @@ if has("eval")
     nnoremap <leader>l $
     vnoremap <leader>l $
     onoremap <leader>l $
+
+    nnoremap <leader>q :wqa<CR>
 else
     nnoremap <Space>h ^
     vnoremap <Space>h ^
@@ -18,6 +20,9 @@ else
     vnoremap <Space>l $
     onoremap <Space>l $
 endif
+
+nnoremap x "_x
+nnoremap s "_s
 
 inoremap <C-h> <Left>
 inoremap <C-j> <Down>
