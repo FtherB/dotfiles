@@ -12,4 +12,4 @@ fi
 
 hn="$(hostname | sed 's/\.local$//')"
 
-echo "$osv@$hn"
+echo "$hn @ $osv"
